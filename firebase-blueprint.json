@@ -1,0 +1,108 @@
+{
+  "entities": {
+    "Artist": {
+      "title": "Artist",
+      "description": "A gospel artist or group associated with Yimbiléno Gospel.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "bio": { "type": "string" },
+        "photoUrl": { "type": "string" },
+        "type": { "type": "string", "enum": ["solo", "group"] },
+        "genre": { "type": "string" },
+        "featuredVideoUrl": { "type": "string" },
+        "quote": { "type": "string" },
+        "socialLinks": {
+          "type": "object",
+          "properties": {
+            "tiktok": { "type": "string" },
+            "facebook": { "type": "string" },
+            "youtube": { "type": "string" }
+          }
+        }
+      },
+      "required": ["name"]
+    },
+    "Video": {
+      "title": "Video",
+      "description": "A video content like medley, adoration, or sermon.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "url": { "type": "string" },
+        "thumbnailUrl": { "type": "string" },
+        "category": { "type": "string", "enum": ["medley", "adoration", "sermon", "generic"] },
+        "language": { "type": "string" },
+        "artistId": { "type": "string" },
+        "date": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "url"]
+    },
+    "Event": {
+      "title": "Event",
+      "description": "An upcoming worship event or cult.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "date": { "type": "string", "format": "date-time" },
+        "location": { "type": "string" },
+        "isOnline": { "type": "boolean" },
+        "type": { "type": "string" }
+      },
+      "required": ["title", "date"]
+    },
+    "Reservation": {
+      "title": "Reservation",
+      "description": "A reservation for an event.",
+      "type": "object",
+      "properties": {
+        "eventId": { "type": "string" },
+        "name": { "type": "string" },
+        "email": { "type": "string", "format": "email" },
+        "phone": { "type": "string" },
+        "city": { "type": "string" },
+        "type": { "type": "string", "enum": ["online", "presential"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["eventId", "name", "email"]
+    },
+    "Contact": {
+      "title": "Contact",
+      "description": "A partnership or general contact message.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "email": { "type": "string", "format": "email" },
+        "phone": { "type": "string" },
+        "subject": { "type": "string" },
+        "message": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "email", "message"]
+    }
+  },
+  "firestore": {
+    "artists": {
+      "schema": "Artist",
+      "description": "Collection of artists and gospel groups."
+    },
+    "videos": {
+      "schema": "Video",
+      "description": "Collection of gospel videos."
+    },
+    "events": {
+      "schema": "Event",
+      "description": "Collection of worship events."
+    },
+    "reservations": {
+      "schema": "Reservation",
+      "description": "Reservations submitted by users."
+    },
+    "contacts": {
+      "schema": "Contact",
+      "description": "Contact and partnership messages."
+    }
+  }
+}
